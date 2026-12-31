@@ -1,6 +1,6 @@
 export const site = {
   name: 'Jay Liu',
-  url: 'https://jayliu.netlify.app',
+  url: 'https://jayliu02.github.io',
   description:
     "Jay Liu's academic homepage for materials characterization, microscopy, technical notes, and personal projects.",
 };

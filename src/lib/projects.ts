@@ -11,7 +11,7 @@ export type ProjectSummary = {
 
 const projects: ProjectSummary[] = [
   {
-    repository: 'personal-website',
+    repository: 'jayliu02.github.io',
     title: 'Personal Website',
     summary:
       'An Astro-based academic homepage for research interests, publications, technical notes, projects, and public CVs.',
@@ -19,7 +19,7 @@ const projects: ProjectSummary[] = [
     language: 'Astro',
     tags: ['Astro', 'Content Collections', 'Static Site'],
     mark: 'WEB',
-    url: 'https://github.com/Jayliu02/personal-website',
+    url: 'https://github.com/Jayliu02/jayliu02.github.io',
   },
   {
     repository: 'py4DSTEM-pipeline',

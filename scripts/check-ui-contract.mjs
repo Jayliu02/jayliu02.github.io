@@ -14,7 +14,7 @@ const expectedProfileLinks = [
   '/resume-zh_CN.pdf',
 ];
 const expectedProjectLinks = [
-  'https://github.com/Jayliu02/personal-website',
+  'https://github.com/Jayliu02/jayliu02.github.io',
   'https://github.com/Jayliu02/py4DSTEM-pipeline',
   'https://github.com/Jayliu02/couple-memory',
   'https://github.com/Jayliu02/phase_orientation_screening',
@@ -240,7 +240,6 @@ for (const removedProject of [
   'Medical Study',
   'CFD Learning Path',
   'Build of Thermal Loop',
-  'Jayliu02.github.io',
 ]) {
   if (projectsHtml.includes(removedProject)) {
     failures.push(`/projects/: removed project remains: ${removedProject}`);

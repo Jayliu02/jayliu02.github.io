@@ -1,6 +1,6 @@
 # Jay Liu — Personal Website
 
-Astro 静态学术主页，用于展示研究方向、学术动态、论文、科研技术笔记、项目和个人简历。线上地址为 <https://jayliu.netlify.app>。
+Astro 静态学术主页，用于展示研究方向、学术动态、论文、科研技术笔记、项目和个人简历。线上地址为 <https://jayliu02.github.io>。
 
 ## 常用命令
 
@@ -68,5 +68,5 @@ Projects 页面展示 GitHub 公开仓库的静态快照，数据集中维护在
 - 对外下载文件固定为 `public/resume-en.pdf` 和 `public/resume-zh_CN.pdf`。
 - `resume/` 是本地私有目录，包含 LaTeX 源文件、字体和构建产物，整个目录不会进入 Git。
 - 更新简历后，将 `resume/resume-en.pdf` 和 `resume/resume-zh_CN.pdf` 复制到 `public/`，再运行 `npm run check`。
-- Netlify 使用 `npm run build` 构建，发布目录为 `dist/`；`netlify.toml` 和 `.nvmrc` 将 Node 固定为 24。
+- GitHub Pages 通过 `.github/workflows/deploy.yml` 自动构建部署（读取 `.nvmrc` 固定 Node 24，运行 `npm run check` 并发布 `dist/`）。
 - 构建会生成 `sitemap-index.xml`、`rss.xml` 和 `404.html`；`public/robots.txt` 指向站点地图。
