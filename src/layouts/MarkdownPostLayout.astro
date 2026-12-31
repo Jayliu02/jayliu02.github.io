@@ -1,0 +1,128 @@
+---
+import '../styles/article.css';
+import katexCssUrl from 'katex/dist/katex.min.css?url';
+import BaseLayout from './BaseLayout.astro';
+
+type Heading = {
+  depth: number;
+  slug: string;
+  text: string;
+};
+
+const {
+  frontmatter,
+  headings = [],
+  categoryLabel = 'Notes',
+  readingTime = 1,
+  hasMath = false,
+  hasCode = false,
+} = Astro.props;
+
+const tocHeadings = (headings as Heading[]).filter(
+  (heading) => heading.depth === 2 || heading.depth === 3,
+);
+const date = new Date(frontmatter.pubDate);
+const dateLabelEn = date.toLocaleDateString('en', {
+  year: 'numeric',
+  month: 'short',
+  day: '2-digit',
+});
+
+const copyScript = `document.querySelectorAll('#article-content pre').forEach(p=>{const w=document.createElement('div');w.className='code-block-wrap';p.parentNode?.insertBefore(w,p);w.appendChild(p);const b=document.createElement('button');b.type='button';b.className='code-copy-btn';b.textContent='Copy';b.onclick=async()=>{try{await navigator.clipboard.writeText(p.textContent||'');b.textContent='Copied';b.dataset.copied='true';}catch{b.textContent='Failed';}setTimeout(()=>{b.textContent='Copy';delete b.dataset.copied;},1600);};w.appendChild(b);});`;
+
+const tocScript = `(()=>{const m=document.querySelector('.mobile-toc');m?.querySelectorAll('a').forEach(a=>a.onclick=()=>m.removeAttribute('open'));const ls=[...document.querySelectorAll('[data-toc-link]')],hs=ls.map(a=>document.getElementById(a.dataset.tocLink||'')).filter(Boolean);if(!hs.length||!('IntersectionObserver' in window))return;const set=id=>ls.forEach(a=>{const on=a.dataset.tocLink===id;a.classList.toggle('is-active',on);on?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current');});set(hs[0].id);const io=new IntersectionObserver(es=>{const v=es.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top)[0];if(v?.target?.id)set(v.target.id);},{rootMargin:'-74px 0px -68% 0px'});hs.forEach(h=>io.observe(h));})();`;
+---
+
+<BaseLayout
+  pageTitle={frontmatter.title}
+  description={frontmatter.description}
+  pageClass="portfolio-page article-portfolio-page"
+  pageImage={frontmatter.image?.url}
+  pageType="article"
+  lang={frontmatter.lang}
+>
+  <Fragment slot="head">
+    {hasMath && <link rel="stylesheet" href={katexCssUrl} />}
+  </Fragment>
+
+  <main id="main-content" class="page-shell article-shell">
+    <div class="article-layout">
+      <article class="article-page">
+        <a class="article-back" href="/blog/">← All Documents</a>
+
+        <header class="article-header">
+          <div class="article-meta">
+            <span class="article-meta-category">{categoryLabel}</span>
+            <time datetime={date.toISOString()}>
+              {dateLabelEn}
+            </time>
+            <span>{readingTime} min read</span>
+            {frontmatter.author && <span>{frontmatter.author}</span>}
+          </div>
+          <h1>{frontmatter.title}</h1>
+          {frontmatter.description && <p>{frontmatter.description}</p>}
+          {
+            frontmatter.tags && frontmatter.tags.length > 0 && (
+              <div class="post-tags">{frontmatter.tags.join(' · ')}</div>
+            )
+          }
+        </header>
+
+        {
+          tocHeadings.length > 0 && (
+            <details class="mobile-toc">
+              <summary>Contents ({tocHeadings.length})</summary>
+              <nav class="article-toc" aria-label="Mobile table of contents">
+                {tocHeadings.map((heading) => (
+                  <a
+                    href={`#${heading.slug}`}
+                    class={heading.depth === 3 ? 'toc-child' : undefined}
+                  >
+                    {heading.text}
+                  </a>
+                ))}
+              </nav>
+            </details>
+          )
+        }
+
+        {
+          frontmatter.image?.url && (
+            <img
+              class="article-image"
+              src={frontmatter.image.url}
+              alt={frontmatter.image.alt || ''}
+            />
+          )
+        }
+        <div class="article-content" id="article-content">
+          <slot />
+        </div>
+      </article>
+
+      {
+        tocHeadings.length > 0 && (
+          <aside class="article-sidebar" aria-label="Table of contents">
+            <div class="article-toc-card">
+              <p class="panel-title">Contents</p>
+              <nav id="article-toc" class="article-toc">
+                {tocHeadings.map((heading) => (
+                  <a
+                    href={`#${heading.slug}`}
+                    data-toc-link={heading.slug}
+                    class={heading.depth === 3 ? 'toc-child' : undefined}
+                  >
+                    {heading.text}
+                  </a>
+                ))}
+              </nav>
+            </div>
+          </aside>
+        )
+      }
+    </div>
+  </main>
+
+  {hasCode && <script is:inline set:html={copyScript} />}
+  {tocHeadings.length > 0 && <script is:inline set:html={tocScript} />}
+</BaseLayout>

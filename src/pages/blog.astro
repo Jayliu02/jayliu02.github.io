@@ -1,0 +1,244 @@
+---
+import '../styles/collection.css';
+import '../styles/documents.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getPosts } from '../lib/posts';
+
+const posts = await getPosts();
+const years = [...new Set(posts.map((post) => post.year))];
+
+const categoryCountMap = new Map<string, { label: string; count: number }>();
+for (const post of posts) {
+  const existing = categoryCountMap.get(post.category.key);
+  if (existing) {
+    existing.count += 1;
+  } else {
+    categoryCountMap.set(post.category.key, {
+      label: post.category.label,
+      count: 1,
+    });
+  }
+}
+const categories = [...categoryCountMap.entries()].map(([key, value]) => ({
+  key,
+  ...value,
+}));
+---
+
+<BaseLayout
+  pageTitle="Documents"
+  description="Jay Liu's technical notes, experiment records, project reviews, and learning journal."
+  pageClass="portfolio-page blog-portfolio-page"
+>
+  <main id="main-content" class="collection-shell blog-shell">
+    <div class="collection-main document-groups">
+      <header class="collection-heading">
+        <h1>Documents</h1>
+      </header>
+
+      <div class="document-toolbar" role="search" aria-label="Filter documents">
+        <div class="document-search-row">
+          <div class="document-search-wrap">
+            <input
+              type="search"
+              class="document-search-input"
+              placeholder="Search titles, summaries, or tags..."
+              aria-label="Search documents"
+              data-doc-search
+            />
+            <button
+              type="button"
+              class="document-search-clear"
+              aria-label="Clear search"
+              data-doc-clear
+              hidden
+            >
+              ×
+            </button>
+          </div>
+          <p class="document-status" aria-live="polite" data-doc-status>
+            {posts.length} / {posts.length}
+          </p>
+        </div>
+
+        <div class="document-categories" role="group" aria-label="Categories">
+          <button
+            type="button"
+            class="category-pill is-active"
+            aria-pressed="true"
+            data-category-choice="all"
+          >
+            All <span>{posts.length}</span>
+          </button>
+          {
+            categories.map((category) => (
+              <button
+                type="button"
+                class="category-pill"
+                aria-pressed="false"
+                data-category-choice={category.key}
+              >
+                {category.label} <span>{category.count}</span>
+              </button>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="document-empty" data-doc-empty hidden>
+        <p>No documents match the current search or category.</p>
+        <button type="button" class="document-reset-btn" data-doc-reset>
+          Reset
+        </button>
+      </div>
+
+      {
+        years.map((year) => (
+          <section
+            class="document-year-group"
+            id={`year-${year}`}
+            data-year-section={String(year)}
+          >
+            <h2 class="year-heading">{year}</h2>
+            <div
+              class="document-list collection-card"
+              aria-label={`${year} post list`}
+            >
+              {posts
+                .filter((post) => post.year === year)
+                .map((post) => (
+                  <article
+                    class="document-row"
+                    data-doc-item
+                    data-doc-category={post.category.key}
+                    data-doc-tags={post.tags.join(' ')}
+                  >
+                    <h3>
+                      <a href={post.href}>{post.title}</a>
+                    </h3>
+                    <div class="document-row-meta">
+                      <time
+                        datetime={
+                          post.dateValue ? post.date.toISOString() : undefined
+                        }
+                      >
+                        {post.dateLabel}
+                      </time>
+                      <span class="document-meta-category">
+                        {post.category.label}
+                      </span>
+                      <span>{post.readingTime} min</span>
+                    </div>
+                    <p>{post.description}</p>
+                  </article>
+                ))}
+            </div>
+          </section>
+        ))
+      }
+    </div>
+
+    <nav class="collection-years" aria-label="Document years">
+      {
+        years.map((year, index) => (
+          <a
+            class={index === 0 ? 'is-current' : undefined}
+            href={`#year-${year}`}
+            data-year-link={String(year)}
+          >
+            {year}
+          </a>
+        ))
+      }
+    </nav>
+  </main>
+
+  <script is:inline>
+    (() => {
+      const q = (s) => document.querySelector(s),
+        qa = (s) => [...document.querySelectorAll(s)];
+      const inp = q('[data-doc-search]'),
+        clr = q('[data-doc-clear]'),
+        st = q('[data-doc-status]'),
+        emp = q('[data-doc-empty]'),
+        rst = q('[data-doc-reset]');
+      const cats = qa('[data-category-choice]'),
+        items = qa('[data-doc-item]'),
+        gs = qa('[data-year-section]'),
+        ls = qa('[data-year-link]');
+      let cat = 'all';
+      const setY = (y) =>
+        ls.forEach((a) =>
+          a.classList.toggle('is-current', a.dataset.yearLink === y),
+        );
+      const run = () => {
+        const kw = (inp?.value || '').trim().toLowerCase();
+        if (clr) clr.hidden = !kw;
+        let n = 0;
+        items.forEach((el) => {
+          const ok =
+            (cat === 'all' || el.dataset.docCategory === cat) &&
+            (!kw ||
+              `${el.textContent} ${el.dataset.docTags || ''}`
+                .toLowerCase()
+                .includes(kw));
+          el.hidden = !ok;
+          if (ok) n++;
+        });
+        let first = null;
+        gs.forEach((g) => {
+          const y = g.dataset.yearSection,
+            has = !!g.querySelector('[data-doc-item]:not([hidden])');
+          g.hidden = !has;
+          const l = ls.find((a) => a.dataset.yearLink === y);
+          if (l) l.hidden = !has;
+          if (has && !first) first = y;
+        });
+        if (first) setY(first);
+        if (emp) emp.hidden = n > 0;
+        if (st) st.textContent = `${n} / ${items.length}`;
+      };
+      const pick = (c) => {
+        cat = c;
+        cats.forEach((b) => {
+          const on = b.dataset.categoryChoice === c;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-pressed', String(on));
+        });
+        run();
+      };
+      cats.forEach(
+        (b) => (b.onclick = () => pick(b.dataset.categoryChoice || 'all')),
+      );
+      inp?.addEventListener('input', run);
+      if (clr)
+        clr.onclick = () => {
+          if (inp) {
+            inp.value = '';
+            inp.focus();
+          }
+          run();
+        };
+      if (rst)
+        rst.onclick = () => {
+          if (inp) inp.value = '';
+          pick('all');
+        };
+      ls.forEach((a) => (a.onclick = () => setY(a.dataset.yearLink)));
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (es) => {
+            const v = es
+              .filter((e) => e.isIntersecting && !e.target.hidden)
+              .sort(
+                (a, b) => a.boundingClientRect.top - b.boundingClientRect.top,
+              )[0];
+            if (v) setY(v.target.getAttribute('data-year-section'));
+          },
+          { rootMargin: '-74px 0px -65% 0px' },
+        );
+        gs.forEach((g) => io.observe(g));
+      }
+    })();
+  </script>
+</BaseLayout>

@@ -1,0 +1,55 @@
+---
+import '../styles/publications.css';
+import type { PublicationSummary } from '../lib/publications';
+
+type Props = {
+  publication: PublicationSummary;
+};
+
+const { publication } = Astro.props;
+const volumeLabel = publication.volume
+  ? `${publication.volume}${publication.issue ? `(${publication.issue})` : ''}`
+  : undefined;
+const citation = [
+  publication.venue,
+  volumeLabel,
+  publication.pages || publication.articleNumber,
+].filter(Boolean);
+---
+
+<article class="publication-item">
+  <div class="publication-content">
+    <p class="publication-venue">
+      <span>{citation.join(' · ')}</span>
+      <time>{publication.year}</time>
+    </p>
+    <h3>{publication.title}</h3>
+    <p class="publication-authors">
+      {
+        publication.authors.map((author, authorIndex) => (
+          <>
+            {authorIndex > 0 && ', '}
+            <span class={author === 'J. Liu' ? 'publication-self' : undefined}>
+              {author}
+            </span>
+          </>
+        ))
+      }
+    </p>
+    <p class="publication-summary">{publication.summary}</p>
+    <div class="publication-footer">
+      <div class="publication-tags" aria-label="Research topics">
+        {publication.tags.join(' · ')}
+      </div>
+      <div class="publication-links">
+        {
+          publication.links.map((link) => (
+            <a href={link.url} target="_blank" rel="noopener noreferrer">
+              {link.label} <span aria-hidden="true">↗</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</article>

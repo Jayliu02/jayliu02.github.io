@@ -1,0 +1,100 @@
+---
+import '../styles/base.css';
+import Header from '../components/Header.astro';
+import { site } from '../config/site';
+
+const {
+  pageTitle = site.name,
+  description = site.description,
+  pageClass = 'portfolio-page',
+  pageImage,
+  pageType = 'website',
+  lang = 'en',
+} = Astro.props;
+
+const siteTitle =
+  pageTitle === site.name ? pageTitle : `${pageTitle} | ${site.name}`;
+const canonicalURL = new URL(Astro.url.pathname, site.url);
+const socialImage = pageImage ? new URL(pageImage, site.url) : undefined;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="canonical" href={canonicalURL} />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={site.name}
+      href={new URL('/rss.xml', site.url)}
+    />
+    <meta property="og:type" content={pageType} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={siteTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    {socialImage && <meta property="og:image" content={socialImage} />}
+    <meta
+      name="twitter:card"
+      content={socialImage ? 'summary_large_image' : 'summary'}
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <title>{siteTitle}</title>
+    <slot name="head" />
+  </head>
+  <body class={pageClass}>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <Header />
+    <slot />
+    <script type="speculationrules" is:inline>
+      {
+        "prerender": [
+          {
+            "where": {
+              "and": [
+                { "href_matches": "/*" },
+                { "not": { "href_matches": "/resume-*.pdf" } },
+                { "not": { "href_matches": "/rss.xml" } }
+              ]
+            },
+            "eagerness": "moderate"
+          }
+        ]
+      }
+    </script>
+    <script is:inline>
+      (() => {
+        const b = document.querySelector('[data-menu-toggle]'),
+          n = document.querySelector('.site-nav');
+        if (!b || !n) return;
+        const s = (o) => {
+          n.dataset.menuOpen = String(o);
+          b.setAttribute('aria-expanded', String(o));
+        };
+        b.onclick = () => s(n.dataset.menuOpen !== 'true');
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && n.dataset.menuOpen === 'true') {
+            s(false);
+            b.focus();
+          }
+        });
+        document.addEventListener('click', (e) => {
+          if (
+            n.dataset.menuOpen === 'true' &&
+            e.target instanceof Node &&
+            !n.contains(e.target)
+          )
+            s(false);
+        });
+        n.querySelectorAll('.nav-links a').forEach(
+          (a) => (a.onclick = () => s(false)),
+        );
+      })();
+    </script>
+  </body>
+</html>

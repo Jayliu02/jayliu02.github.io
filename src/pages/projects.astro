@@ -1,0 +1,63 @@
+---
+import '../styles/collection.css';
+import '../styles/projects.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getProjects } from '../lib/projects';
+
+const projects = getProjects();
+---
+
+<BaseLayout
+  pageTitle="Projects"
+  description="Jay Liu's engineering projects, web experiments, research learning, and long-running technical work."
+  pageClass="portfolio-page projects-portfolio-page"
+>
+  <main id="main-content" class="collection-shell projects-shell">
+    <section class="collection-main project-index-section" id="project-index">
+      <header class="collection-heading project-collection-heading">
+        <div class="project-title-row">
+          <h1>Projects</h1>
+          <span class="project-building-badge" data-project-building>
+            In Progress
+          </span>
+        </div>
+        <a
+          class="project-github-link"
+          href="https://github.com/Jayliu02?tab=repositories"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub <span aria-hidden="true">↗</span>
+        </a>
+      </header>
+
+      <div class="project-card-grid">
+        {
+          projects.map((project) => (
+            <a
+              class="project-card"
+              href={project.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${project.title} on GitHub (opens in a new tab)`}
+            >
+              <div class="project-card-meta">
+                <p class="project-card-category">{project.category}</p>
+                <span class="project-card-language">{project.language}</span>
+              </div>
+              <div class="project-row-heading">
+                <h2>{project.title}</h2>
+                <span class="project-external-mark" aria-hidden="true">
+                  ↗
+                </span>
+              </div>
+              <p class="project-repository">{project.repository}</p>
+              <p class="project-summary">{project.summary}</p>
+              <div class="project-tags">{project.tags.join(' · ')}</div>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+  </main>
+</BaseLayout>

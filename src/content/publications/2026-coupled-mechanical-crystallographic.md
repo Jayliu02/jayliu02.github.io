@@ -1,0 +1,20 @@
+---
+title: 'Coupled mechanical and crystallographic analysis of intergranular stress corrosion cracking initiation in additively manufactured 316L stainless steels'
+authors:
+  - 'J. Liu'
+  - 'Y. Zhou'
+  - 'X. Shang'
+  - 'L. Zhang'
+  - 'K. Chen'
+venue: 'Corrosion Science'
+year: 2026
+articleNumber: '113852'
+doi: '10.1016/j.corsci.2026.113852'
+summary: 'A coupled experimental and crystal-plasticity analysis of crack initiation in additively manufactured 316L stainless steel.'
+tags: ['IGSCC', '316L', 'CPFEM']
+selected: true
+order: 2
+links:
+  - label: 'DOI'
+    url: 'https://doi.org/10.1016/j.corsci.2026.113852'
+---

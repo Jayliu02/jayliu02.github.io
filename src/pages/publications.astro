@@ -1,0 +1,86 @@
+---
+import '../styles/collection.css';
+import PublicationItem from '../components/PublicationItem.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getPublications } from '../lib/publications';
+
+const publications = await getPublications();
+const years = [...new Set(publications.map((item) => item.year))];
+---
+
+<BaseLayout
+  pageTitle="Publications"
+  description="Peer-reviewed publications by Jay Liu on stress corrosion cracking, stainless steels, and materials characterization."
+  pageClass="portfolio-page publications-page"
+>
+  <main id="main-content" class="collection-shell publications-shell">
+    <div class="collection-main publication-groups">
+      <header class="collection-heading">
+        <h1>Publications</h1>
+      </header>
+
+      {
+        years.map((year) => {
+          const items = publications.filter((item) => item.year === year);
+          return (
+            <section
+              class="publication-year-group"
+              id={`year-${year}`}
+              data-year-section={String(year)}
+            >
+              <h2 class="year-heading">{year}</h2>
+              <div class="publication-list collection-card">
+                {items.map((publication) => (
+                  <PublicationItem publication={publication} />
+                ))}
+              </div>
+            </section>
+          );
+        })
+      }
+    </div>
+
+    <nav
+      class="collection-years publication-years"
+      aria-label="Publication years"
+    >
+      {
+        years.map((year, index) => (
+          <a
+            class={index === 0 ? 'is-current' : undefined}
+            href={`#year-${year}`}
+            data-year-link={String(year)}
+          >
+            {year}
+          </a>
+        ))
+      }
+    </nav>
+  </main>
+
+  <script is:inline>
+    (() => {
+      const ls = [...document.querySelectorAll('[data-year-link]')],
+        ss = [...document.querySelectorAll('[data-year-section]')];
+      const set = (y) =>
+        ls.forEach((a) =>
+          a.classList.toggle('is-current', a.dataset.yearLink === y),
+        );
+      ls.forEach((a) => (a.onclick = () => set(a.dataset.yearLink)));
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (es) => {
+            const v = es
+              .filter((e) => e.isIntersecting)
+              .sort(
+                (a, b) => a.boundingClientRect.top - b.boundingClientRect.top,
+              )[0];
+            if (v) set(v.target.getAttribute('data-year-section'));
+          },
+          { rootMargin: '-76px 0px -65% 0px' },
+        );
+        ss.forEach((s) => io.observe(s));
+      }
+    })();
+  </script>
+</BaseLayout>

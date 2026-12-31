@@ -1,0 +1,40 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import MarkdownPostLayout from '../../layouts/MarkdownPostLayout.astro';
+import { estimateReadingTime, getCategory } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = (await getCollection('posts')).filter(
+    (post) => !post.data.draft,
+  );
+
+  return posts.map((post) => ({
+    params: { id: post.id },
+    props: { post },
+  }));
+}
+
+type Props = {
+  post: CollectionEntry<'posts'>;
+};
+
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+const category = getCategory(post.data.tags);
+const readingTime = estimateReadingTime(post.body);
+const body = post.body ?? '';
+const hasCode = /```/.test(body);
+const plainBody = body.replace(/```[\s\S]*?```/g, '').replace(/`[^`\n]*`/g, '');
+const hasMath = /\$\$[\s\S]+?\$\$|\$[^\s$][^$\n]*?\$/.test(plainBody);
+---
+
+<MarkdownPostLayout
+  frontmatter={post.data}
+  headings={headings}
+  categoryLabel={category.label}
+  readingTime={readingTime}
+  hasMath={hasMath}
+  hasCode={hasCode}
+>
+  <Content />
+</MarkdownPostLayout>

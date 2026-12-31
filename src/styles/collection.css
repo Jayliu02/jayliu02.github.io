@@ -1,0 +1,95 @@
+.collection-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 104px;
+  gap: 36px;
+  width: var(--page);
+  margin: 0 auto;
+  padding: 32px 0 72px;
+}
+
+.collection-main {
+  min-width: 0;
+}
+
+.collection-heading {
+  margin-bottom: 1.4rem;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.7rem;
+}
+
+.collection-heading h1 {
+  margin-bottom: 0;
+  font-size: clamp(1.75rem, 3vw, 2.15rem);
+  font-weight: 600;
+}
+
+.collection-years {
+  position: sticky;
+  top: 74px;
+  display: grid;
+  align-self: start;
+  gap: 0.1rem;
+  border-left: 1px solid var(--line);
+  padding-left: 0.6rem;
+}
+
+.collection-years a {
+  padding: 0.3rem 0.5rem;
+  color: var(--subtle);
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  text-decoration: none;
+}
+
+.collection-years a:hover {
+  color: var(--text);
+}
+
+.collection-years a.is-current {
+  color: var(--accent-strong);
+  font-weight: 700;
+}
+
+.collection-years a[hidden] {
+  display: none;
+}
+
+.publication-year-group,
+.document-year-group {
+  scroll-margin-top: 72px;
+}
+
+.publication-year-group + .publication-year-group,
+.document-year-group + .document-year-group {
+  margin-top: 2rem;
+}
+
+.year-heading {
+  margin-bottom: 0.45rem;
+  color: var(--subtle);
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+@media (max-width: 767px) {
+  .collection-shell {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding-top: 22px;
+  }
+
+  .collection-years {
+    position: static;
+    display: flex;
+    grid-row: 1;
+    gap: 0.5rem;
+    border-left: 0;
+    padding-left: 0;
+    overflow-x: auto;
+  }
+
+  .collection-main {
+    grid-row: 2;
+  }
+}

@@ -1,0 +1,24 @@
+---
+import { navigation } from '../config/site';
+
+const currentPath = Astro.url.pathname;
+
+const isCurrent = (href: string) => {
+  if (href === '/') return currentPath === '/';
+  if (href === '/blog/' && currentPath.startsWith('/posts/')) return true;
+  return currentPath === href || currentPath.startsWith(href);
+};
+---
+
+<div class="nav-links" id="main-menu" aria-label="Site sections">
+  {
+    navigation.map((link) => (
+      <a
+        href={link.href}
+        aria-current={isCurrent(link.href) ? 'page' : undefined}
+      >
+        {link.label}
+      </a>
+    ))
+  }
+</div>

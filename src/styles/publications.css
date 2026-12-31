@@ -1,0 +1,76 @@
+.publication-item {
+  border-bottom: 1px solid var(--line);
+  padding: 1rem 0;
+}
+
+.publication-item:first-child {
+  padding-top: 0.2rem;
+}
+
+.publication-item:last-child {
+  border-bottom: 0;
+}
+
+.publication-venue {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.22rem;
+  color: var(--accent-strong);
+  font-size: 0.84rem;
+  font-style: italic;
+}
+
+.publication-venue time {
+  color: var(--subtle);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-style: normal;
+}
+
+.publication-content h3 {
+  margin-bottom: 0.28rem;
+  font-size: 1.04rem;
+  font-weight: 600;
+  line-height: 1.38;
+}
+
+.publication-authors,
+.publication-summary {
+  margin-bottom: 0.28rem;
+  font-size: 0.89rem;
+  line-height: 1.54;
+}
+
+.publication-self {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.publication-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  margin-top: 0.3rem;
+}
+
+.publication-tags {
+  color: var(--subtle);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+}
+
+.publication-links a {
+  color: var(--accent-strong);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.publication-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

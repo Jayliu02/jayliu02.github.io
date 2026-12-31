@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  pageTitle="Page not found"
+  description="The requested page could not be found."
+  pageClass="portfolio-page article-portfolio-page"
+>
+  <main id="main-content" class="page-shell not-found-shell">
+    <section class="article-page not-found-card">
+      <p class="section-label">Error 404</p>
+      <h1>Page not found</h1>
+      <p>
+        The page you requested does not exist or may have moved to a new path.
+      </p>
+      <div class="not-found-actions">
+        <a class="read-more" href="/">← Return home</a>
+        <a class="read-more" href="/blog/">Browse documents →</a>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

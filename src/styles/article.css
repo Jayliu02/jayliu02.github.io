@@ -1,0 +1,353 @@
+.article-shell {
+  width: var(--page);
+  padding: 30px 0 76px;
+}
+
+.article-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 208px;
+  gap: 40px;
+  align-items: start;
+}
+
+.article-page {
+  min-width: 0;
+}
+
+.article-back {
+  display: inline-block;
+  margin-bottom: 1.1rem;
+  color: var(--accent-strong);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.article-back:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.article-header {
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 1.65rem;
+  padding-bottom: 1.15rem;
+}
+
+.article-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.75rem;
+  margin-bottom: 0.65rem;
+  color: var(--subtle);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.article-meta-category {
+  color: var(--accent-strong);
+  font-weight: 600;
+}
+
+.article-header h1 {
+  margin-bottom: 0.65rem;
+  font-size: clamp(1.8rem, 3.2vw, 2.35rem);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.article-header > p {
+  margin-bottom: 0;
+  font-size: 0.98rem;
+}
+
+.post-tags {
+  margin-top: 0.7rem;
+  color: var(--subtle);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+}
+
+.article-image {
+  width: 100%;
+  max-height: 420px;
+  border-radius: 5px;
+  margin-bottom: 1.6rem;
+  object-fit: cover;
+}
+
+.mobile-toc {
+  display: none;
+  margin-bottom: 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--surface-soft);
+}
+
+.mobile-toc summary {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.6rem 0.85rem;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  list-style: none;
+}
+
+.mobile-toc summary::-webkit-details-marker {
+  display: none;
+}
+
+.mobile-toc summary::after {
+  content: '+';
+  color: var(--accent);
+}
+
+.mobile-toc[open] summary::after {
+  content: '−';
+}
+
+.mobile-toc .article-toc {
+  border-top: 1px solid var(--line);
+  padding: 0.45rem 0.75rem 0.7rem;
+}
+
+.article-content {
+  min-width: 0;
+  font-size: 1rem;
+  line-height: 1.82;
+  overflow-wrap: anywhere;
+}
+
+.article-content > * {
+  max-width: 72ch;
+}
+
+.article-content > :is(pre, .code-block-wrap, table, .katex-display) {
+  max-width: 100%;
+}
+
+.article-content h2 {
+  border-top: 1px solid var(--line);
+  margin: 2.1rem 0 0.8rem;
+  padding-top: 1.2rem;
+  font-size: 1.4rem;
+  scroll-margin-top: 74px;
+}
+
+.article-content h2:first-child {
+  border-top: 0;
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.article-content h3 {
+  margin: 1.6rem 0 0.6rem;
+  font-size: 1.16rem;
+  scroll-margin-top: 74px;
+}
+
+.article-content h4 {
+  margin: 1.25rem 0 0.45rem;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+}
+
+.article-content p,
+.article-content li {
+  color: #2b2f2d;
+}
+
+.article-content ul,
+.article-content ol {
+  padding-left: 1.35rem;
+}
+
+.article-content li + li {
+  margin-top: 0.28rem;
+}
+
+.article-content a {
+  color: var(--accent-strong);
+  text-underline-offset: 3px;
+}
+
+.article-content blockquote {
+  margin: 1.2rem 0;
+  border-left: 3px solid var(--accent);
+  background: var(--surface-soft);
+  padding: 0.75rem 1.05rem;
+}
+
+.article-content blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.article-content hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 1.6rem 0;
+}
+
+.article-content code {
+  border-radius: 4px;
+  background: var(--surface-soft);
+  padding: 0.08rem 0.34rem;
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+}
+
+.code-block-wrap {
+  position: relative;
+  margin: 1.15rem 0;
+}
+
+.article-content pre,
+.article-content .astro-code {
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 0.95rem 1.1rem;
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+
+.code-block-wrap pre {
+  margin: 0;
+  padding-top: 2.1rem;
+}
+
+.code-copy-btn {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 4px;
+  background: rgba(27, 29, 28, 0.74);
+  padding: 0.16rem 0.5rem;
+  color: #ffffff;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+}
+
+.code-copy-btn[data-copied='true'] {
+  background: var(--accent);
+}
+
+.article-content pre code {
+  background: transparent;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.article-content .astro-code span {
+  background: transparent !important;
+}
+
+.article-content table {
+  display: block;
+  max-width: 100%;
+  margin: 1.3rem 0;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.article-content th,
+.article-content td {
+  border: 1px solid var(--line);
+  padding: 0.48rem 0.7rem;
+  text-align: left;
+}
+
+.article-content th {
+  background: var(--surface-soft);
+}
+
+.article-content .math,
+.article-content .katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.article-content .katex-display {
+  margin: 1.1rem 0;
+}
+
+.article-sidebar {
+  position: sticky;
+  top: 76px;
+}
+
+.article-toc-card {
+  max-height: calc(100vh - 96px);
+  overflow-y: auto;
+}
+
+.panel-title {
+  margin-bottom: 0.65rem;
+  color: var(--subtle);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.article-toc {
+  display: grid;
+}
+
+.article-toc a {
+  border-left: 2px solid var(--line);
+  padding: 0.28rem 0 0.28rem 0.65rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.36;
+  text-decoration: none;
+}
+
+.article-toc a:hover {
+  color: var(--text);
+}
+
+.article-toc a.is-active {
+  border-left-color: var(--accent);
+  color: var(--accent-strong);
+  font-weight: 600;
+}
+
+.article-toc .toc-child {
+  padding-left: 1.2rem;
+  font-size: 0.78rem;
+}
+
+@media (max-width: 960px) {
+  .article-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .article-sidebar {
+    display: none;
+  }
+
+  .mobile-toc {
+    display: block;
+  }
+}
+
+@media (max-width: 767px) {
+  .article-content :not(.katex-display) > .katex {
+    display: inline-block;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    vertical-align: middle;
+  }
+}

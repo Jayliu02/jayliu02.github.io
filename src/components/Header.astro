@@ -1,0 +1,21 @@
+---
+import Navigation from './Navigation.astro';
+---
+
+<header class="site-header">
+  <nav class="site-nav" aria-label="Main navigation">
+    <a class="brand" href="/" aria-label="Jay Liu academic homepage">
+      <span class="brand-text">Jay Liu</span>
+    </a>
+    <button
+      class="menu-toggle"
+      type="button"
+      data-menu-toggle
+      aria-controls="main-menu"
+      aria-expanded="false"
+    >
+      Menu
+    </button>
+    <Navigation />
+  </nav>
+</header>
